@@ -338,8 +338,14 @@ export function GeminiCollaborator({
       };
 
       ws.onerror = () => {
+        const isVercelHost =
+          typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
         setVoiceError(
-          isId
+          isVercelHost
+            ? isId
+              ? 'Suara Langsung real-time (WebSocket) tidak didukung di hosting serverless Vercel. Gunakan Chatbot Gemini di sebelah kiri atau tombol "Bacakan Langkah Ini" di Mode Masak.'
+              : 'Real-time Live Voice (WebSocket) is not supported on Vercel serverless hosting. Use the Gemini Chatbot on the left or "Speak Current Step" in Cook Mode.'
+            : isId
             ? 'Koneksi WebSocket suara langsung gagal.'
             : 'Live voice WebSocket connection failed.'
         );
