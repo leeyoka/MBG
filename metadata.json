@@ -1,0 +1,6 @@
+{
+  "name": "Meal Builder & Guardian (MBG)",
+  "description": "Human-Computer Interaction Group 8 (Universitas Indonesia) Progress Report A showcase and interactive Meal Builder & Guardian prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
